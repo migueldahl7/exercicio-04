@@ -1,0 +1,80 @@
+import React from "react";
+
+// Componente Disponíveis
+function Disponiveis({ livros }) {
+  return (
+    <div className="p-4 rounded-2xl shadow bg-white">
+      <h2 className="text-xl font-bold mb-3">Livros Disponíveis</h2>
+      <ul className="space-y-2">
+        {livros.map((livro, index) => (
+          <li key={index} className="p-2 border rounded-xl">
+            <p className="font-semibold">{livro.titulo}</p>
+            <p className="text-sm text-gray-600">{livro.autor}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+// Componente Emprestados
+function Emprestados({ livros }) {
+  return (
+    <div className="p-4 rounded-2xl shadow bg-white">
+      <h2 className="text-xl font-bold mb-3">Livros Emprestados</h2>
+      <ul className="space-y-2">
+        {livros.map((livro, index) => (
+          <li key={index} className="p-2 border rounded-xl">
+            <p className="font-semibold">{livro.titulo}</p>
+            <p className="text-sm text-gray-600">Autor: {livro.autor}</p>
+            <p className="text-sm text-gray-600">Emprestado para: {livro.emprestadoPara}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+// Componente Reservados
+function Reservados({ livros }) {
+  return (
+    <div className="p-4 rounded-2xl shadow bg-white">
+      <h2 className="text-xl font-bold mb-3">Livros Reservados</h2>
+      <ul className="space-y-2">
+        {livros.map((livro, index) => (
+          <li key={index} className="p-2 border rounded-xl">
+            <p className="font-semibold">{livro.titulo}</p>
+            <p className="text-sm text-gray-600">Autor: {livro.autor}</p>
+            <p className="text-sm text-gray-600">Data da reserva: {livro.dataReserva}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+// Página Biblioteca
+export default function Biblioteca() {
+  const disponiveis = [
+    { titulo: "Dom Casmurro", autor: "Machado de Assis" },
+    { titulo: "O Hobbit", autor: "J.R.R. Tolkien" }
+  ];
+
+  const emprestados = [
+    { titulo: "1984", autor: "George Orwell", emprestadoPara: "Ana" },
+    { titulo: "A Revolução dos Bichos", autor: "George Orwell", emprestadoPara: "Carlos" }
+  ];
+
+  const reservados = [
+    { titulo: "O Pequeno Príncipe", autor: "Saint-Exupéry", dataReserva: "12/11/2025" },
+    { titulo: "It", autor: "Stephen King", dataReserva: "10/11/2025" }
+  ];
+
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 p-6 bg-gray-100 min-h-screen">
+      <Disponiveis livros={disponiveis} />
+      <Emprestados livros={emprestados} />
+      <Reservados livros={reservados} />
+    </div>
+  );
+}
